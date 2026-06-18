@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send — Neobank Brand Identity v9.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #00FF66;
+      --green-text: #006633;
+      --green-display: #00AA44;
+      --green-dim: rgba(0, 255, 102, 0.10);
+      --green-soft: rgba(0, 255, 102, 0.06);
+      --green-muted: rgba(0, 255, 102, 0.12);
+      --black: #111111;
+      --gray-900: #1a1a1a;
+      --gray-800: #2d2d2d;
+      --gray-700: #4a4a4a;
+      --gray-600: #666666;
+      --gray-500: #888888;
+      --gray-400: #aaaaaa;
+      --gray-300: #cccccc;
+      --gray-200: #e5e5e5;
+      --gray-150: #f0f0f0;
+      --gray-100: #f7f7f7;
+      --white: #ffffff;
+      --placeholder: #ebebeb;
+      --placeholder-dark: #c8c8c8;
+      --radius: 6px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.55;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      padding: 48px 32px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      border-right: 1px solid var(--gray-200);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--white);
+      z-index: 100;
+    }
+
+    .sidebar-logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-logo span { color: var(--green-text); }
+
+    .sidebar-version {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 48px;
+    }
+
+    .nav { display: flex; flex-direction: column; gap: 6px; }
+
+    .nav-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 12px;
+    }
+
+    .nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-600);
+      text-decoration: none;
+      padding: 8px 0;
+      border-left: 2px solid transparent;
+      padding-left: 14px;
+      margin-left: -16px;
+      transition: all 0.2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--black);
+      border-left-color: var(--gray-300);
+    }
+
+    .nav a.active {
+      color: var(--black);
+      border-left-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .sidebar-footer {
+      font-size: 11px;
+      color: var(--gray-400);
+      line-height: 1.5;
+    }
+
+    .main { margin-left: 260px; flex: 1; }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 56px;
+    }
+
+    /* Cover */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .cover-meta {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 32px;
+    }
+
+    .cover-title {
+      font-size: 92px;
+      font-weight: 700;
+      letter-spacing: -4px;
+      line-height: 0.92;
+      margin-bottom: 32px;
+    }
+
+    .cover-title .future { color: var(--green-display); }
+
+    .cover-sub {
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--gray-700);
+      line-height: 1.45;
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .cover-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-600);
+      text-decoration: none;
+      border: 1px solid var(--gray-200);
+      padding: 12px 22px;
+      border-radius: 30px;
+      transition: all 0.2s ease;
+    }
+
+    .cover-cta:hover {
+      border-color: var(--green);
+      color: var(--black);
+    }
+
+    .cover-cta svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+    }
+
+    .cover-image {
+      width: 100%;
+      margin-top: 64px;
+      aspect-ratio: 16 / 9;
+      background: var(--placeholder);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--placeholder-dark);
+    }
+
+    /* At a Glance */
+    .glance {
+      padding: 80px 0;
+      border-top: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .glance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .glance-card {
+      padding: 24px 0 0;
+      border-top: 2px solid var(--gray-200);
+    }
+
+    .glance-card.green { border-top-color: var(--green); }
+
+    .glance-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 10px;
+    }
+
+    .glance-value {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--black);
+    }
+
+    /* Chapters */
+    .chapter {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .chapter-header { margin-bottom: 48px; }
+
+    .chapter-number {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green-text);
+      margin-bottom: 12px;
+    }
+
+    .chapter-title {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -1.2px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .chapter-intro {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--gray-600);
+      line-height: 1.55;
+      max-width: 620px;
+    }
+
+    /* Section */
+    .section { margin-bottom: 56px; }
+    .section:last-child { margin-bottom: 0; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.6px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: var(--black);
+    }
+
+    .section-body {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--gray-700);
+      line-height: 1.7;
+    }
+
+    .section-body p { margin-bottom: 16px; }
+    .section-body p:last-child { margin-bottom: 0; }
+    .section-body strong { font-weight: 600; color: var(--black); }
+
+    /* Big Idea */
+    .big-idea {
+      background: var(--gray-100);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin: 32px 0;
+    }
+
+    .big-idea .idea-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green-text);
+      margin-bottom: 10px;
+    }
+
+    .big-idea .idea-text {
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: -0.3px;
+      color: var(--black);
+    }
+
+    /* Pull Quotes */
+    .pull-quote {
+      margin: 56px 0;
+      padding: 44px 0;
+      border-top: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .pull-quote p {
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      color: var(--black);
+    }
+
+    .pull-quote .attr {
+      display: block;
+      margin-top: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green-text);
+    }
+
+    .pull-quote.small p { font-size: 30px; letter-spacing: -0.6px; }
+
+    .pull-quote.hero {
+      background: var(--green-soft);
+      border: none;
+      border-left: 4px solid var(--green);
+      padding: 44px 40px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .pull-quote.hero p { font-size: 34px; }
+
+    /* Two Column */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin: 32px 0;
+    }
+
+    .two-col .section-body p { font-size: 15px; }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .card {
+      padding: 24px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--green);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green-text);
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      color: var(--black);
+    }
+
+    .card p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--gray-600);
+      margin: 0;
+    }
+
+    /* Highlight */
+    .highlight-block {
+      background: var(--green-soft);
+      border-left: 3px solid var(--green);
+      padding: 24px 28px;
+      margin: 32px 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .highlight-block .label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green-text);
+    }
+
+    .highlight-block p {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--gray-900);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Image Placeholders */
+    .img-placeholder {
+      width: 100%;
+      margin: 32px 0;
+      aspect-ratio: 16 / 9;
+      background: var(--placeholder);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--placeholder-dark);
+      transition: background 0.2s ease;
+    }
+
+    .img-placeholder:hover { background: #e0e0e0; }
+    .img-placeholder.portrait { aspect-ratio: 3 / 4; }
+    .img-placeholder.wide { aspect-ratio: 21 / 9; }
+    .img-placeholder.cinematic { aspect-ratio: 2.39 / 1; }
+    .img-placeholder.square { aspect-ratio: 1 / 1; }
+
+    .img-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .img-row .img-placeholder { margin: 0; }
+
+    /* Territory */
+    .territory { margin: 32px 0; }
+
+    .territory-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .territory-row:last-child { margin-bottom: 0; }
+
+    .territory-label {
+      width: 100%;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 4px;
+    }
+
+    .territory-tag {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 15px;
+      border-radius: 18px;
+      letter-spacing: 0.2px;
+    }
+
+    .territory-tag.owns {
+      background: var(--green-dim);
+      color: var(--green-text);
+      border: 1px solid rgba(0, 255, 102, 0.18);
+    }
+
+    .territory-tag.avoids {
+      background: var(--gray-100);
+      color: var(--gray-500);
+      text-decoration: line-through;
+    }
+
+    /* Language */
+    .lang-category { margin-bottom: 40px; }
+    .lang-category:last-child { margin-bottom: 0; }
+
+    .cat-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .lang-line {
+      padding: 10px 0;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--gray-800);
+      line-height: 1.45;
+      border-bottom: 1px solid var(--gray-150);
+    }
+
+    .lang-line:last-child { border-bottom: none; }
+
+    .lang-line.dash::before {
+      content: '—';
+      color: var(--green-text);
+      margin-right: 10px;
+      font-weight: 300;
+    }
+
+    .lang-avoid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .avoid-tag {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--gray-500);
+      padding: 5px 13px;
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      text-decoration: line-through;
+    }
+
+    /* Test Block */
+    .test-block {
+      margin: 80px 0;
+      padding: 64px;
+      background: var(--gray-100);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .test-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 24px;
+    }
+
+    .test-question {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--black);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .test-question em {
+      font-style: italic;
+      color: var(--gray-700);
+    }
+
+    .test-checklist {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .test-check {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-600);
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .test-check::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--green-text);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .footer { padding: 60px 0 80px; text-align: center; }
+
+    .footer .version {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+    }
+
+    .footer .version span { color: var(--green-text); }
+
+    /* Mobile */
+    @media (max-width: 1080px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+      .container { padding: 0 32px; }
+      .cover-title { font-size: 64px; letter-spacing: -2.5px; }
+    }
+
+    @media (max-width: 680px) {
+      .container { padding: 0 24px; }
+      .cover { min-height: auto; padding: 100px 0 60px; }
+      .cover-title { font-size: 48px; letter-spacing: -1.5px; }
+      .cover-sub { font-size: 18px; }
+      .chapter-title { font-size: 28px; }
+      .pull-quote p { font-size: 26px; }
+      .pull-quote.small p { font-size: 22px; }
+      .pull-quote.hero p { font-size: 24px; }
+      .pull-quote.hero { padding: 32px 24px; }
+      .glance-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .two-col, .card-grid, .img-row { grid-template-columns: 1fr; }
+      .test-block { padding: 40px 24px; }
+      .test-question { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-logo"><span>SEND</span> NEOBANK</div>
+      <div class="sidebar-version">Brand Identity v9.0</div>
+
+      <div class="nav-label">Contents</div>
+      <nav class="nav">
+        <a href="#platform" class="active">Platform</a>
+        <a href="#audience">Audience</a>
+        <a href="#thesis">Thesis</a>
+        <a href="#product">Product Feeling</a>
+        <a href="#expression">Expression</a>
+        <a href="#language">Language</a>
+        <a href="#filter">The Filter</a>
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      Scroll slowly. This is the operating system for every Send creative decision.
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Cover -->
+    <section class="cover">
+      <div class="container">
+        <div class="cover-meta">Send Neobank Brand Identity Document · v9.0</div>
+        <h1 class="cover-title">
+          <span class="future">FUTURE</span><br>
+          CASH
+        </h1>
+        <p class="cover-sub">
+          The money brand for people whose lives move faster than traditional finance.
+        </p>
+        <a href="#platform" class="cover-cta">
+          Enter the system
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </a>
+        <div class="cover-image">Cover image — The green confirmation glow in a hand at night</div>
+      </div>
+    </section>
+
+    <!-- At a Glance -->
+    <section class="glance" id="platform">
+      <div class="container">
+        <div class="glance-grid">
+          <div class="glance-card green">
+            <div class="glance-label">Brand Platform</div>
+            <div class="glance-value">Future Cash</div>
+          </div>
+          <div class="glance-card">
+            <div class="glance-label">Core Thesis</div>
+            <div class="glance-value">Money in Motion</div>
+          </div>
+          <div class="glance-card">
+            <div class="glance-label">Audience</div>
+            <div class="glance-value">Movement Class</div>
+          </div>
+          <div class="glance-card">
+            <div class="glance-label">Trust Principle</div>
+            <div class="glance-value">Certainty Without Ceremony</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 1: Platform -->
+    <section class="chapter">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-number">Chapter 01</div>
+          <h2 class="chapter-title">The Platform</h2>
+          <p class="chapter-intro">Send is Future Cash: a consumer money brand powered by stablecoins, built for velocity. The strategic hierarchy below is the decision tree every creative idea must serve.</p>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-label">01</div>
+            <div class="card-title">Future Cash</div>
+            <p>The brand platform. The master idea that contains everything else.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">02</div>
+            <div class="card-title">Money in Motion</div>
+            <p>The core thesis. Money is defined by what happens when it moves.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">03</div>
+            <div class="card-title">Movement Class</div>
+            <p>The audience. Internal term only; expressed through casting and behavior.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">04</div>
+            <div class="card-title">Footing, Not Level</div>
+            <p>The casting principle. Mid-ascent from solid ground, never starting over.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">05</div>
+            <div class="card-title">Second Motion</div>
+            <p>Money through time. Always subordinate to the master idea.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">06</div>
+            <div class="card-title">The Signal Layer</div>
+            <p>Identity made visible. Always serving Expression and Future Cash.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">07</div>
+            <div class="card-title">Certainty Without Ceremony</div>
+            <p>The product feeling. Understood before it is explained.</p>
+          </div>
+        </div>
+
+        <div class="big-idea">
+          <div class="idea-label">The One-Liner</div>
+          <div class="idea-text">Send is Future Cash for people who use money as infrastructure for momentum.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Audience -->
+    <section class="chapter" id="audience">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-number">Chapter 02</div>
+          <h2 class="chapter-title">The Movement Class</h2>
+          <p class="chapter-intro">People building lives faster than institutions can categorize them. They use money as infrastructure for momentum. They are defined by motion, not geography, income, or job title.</p>
+        </div>
+
+        <div class="pull-quote hero">
+          <p>Do not show people who look like they need saving. Show people who look like they are already becoming.</p>
+          <span class="attr">Casting Principle</span>
+        </div>
+
+        <div class="section">
+          <div class="section-label">02.1</div>
+          <h3 class="section-title">Footing, not level</h3>
+          <div class="section-body">
+            <p>The people shown have their footing: a working life, a circle, taste, plans in motion. They are mid-ascent from solid ground, not escaping a hole and not arriving at the top. Send meets them leveling up, never starting over.</p>
+          </div>
+        </div>
+
+        <div class="img-placeholder cinematic">Movement Class — Mid-ascent, real faces, real rooms</div>
+
+        <div class="section">
+          <div class="section-label">02.2</div>
+          <h3 class="section-title">First Movement Class Scenes</h3>
+          <div class="section-body">
+            <p>These are not personas or fixed markets. They are starting points chosen where real money behavior, cultural energy, and product readiness overlap.</p>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-label">Scene</div>
+            <div class="card-title">Internet-Native Earners</div>
+            <p>Paid through clients, platforms, communities, and group chats before traditional finance knows how to categorize the work.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Scene</div>
+            <div class="card-title">Independent Operators</div>
+            <p>Designers, editors, developers, producers, marketers, builders moving projects forward through fast collaboration.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Scene</div>
+            <div class="card-title">Small Teams & Collaborators</div>
+            <p>Paying each other directly so work can go live, shoots can happen, rooms can be booked, and plans keep moving.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Scene</div>
+            <div class="card-title">Social Organizers</div>
+            <p>Friend groups splitting nights, trips, tables, tickets, and plans in seconds, without making money feel awkward.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Scene</div>
+            <div class="card-title">Cross-Border Lives</div>
+            <p>Earning, spending, saving, and sending across currencies, countries, and communities without making borders the whole story.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Scene</div>
+            <div class="card-title">Local Business, Global Behavior</div>
+            <p>Small operators, creators, merchants, and service providers using money like infrastructure for what happens next.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Thesis -->
+    <section class="chapter" id="thesis">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-number">Chapter 03</div>
+          <h2 class="chapter-title">Money in Motion</h2>
+          <p class="chapter-intro">Money is most alive when it moves. The future of money will not look like a bank because the people shaping it do not live like banks imagine they do.</p>
+        </div>
+
+        <div class="pull-quote">
+          <p>Money is not defined by the balance. It is defined by what happens when it moves.</p>
+          <span class="attr">Core Thesis</span>
+        </div>
+
+        <div class="section">
+          <div class="section-label">03.1</div>
+          <h3 class="section-title">The Movement Itself</h3>
+          <div class="section-body">
+            <p>A balance is only the beginning of what money can become. The moment it moves, it becomes trust between collaborators, timing on an opportunity, a night settled, a plan activated, a future pulled closer. There is a generation of people who already treat money this way: active, social, expressive, and alive.</p>
+          </div>
+        </div>
+
+        <div class="img-placeholder cinematic">Money in Motion — Phone glow in a dark room, send confirmed</div>
+
+        <div class="two-col">
+          <div>
+            <div class="section-label">03.2</div>
+            <h3 class="section-title">Money in Position</h3>
+            <div class="section-body">
+              <p>A balance in Send is not still. It is ready. Money held in Send is positioned: stable, accessible, and one motion away from becoming useful. A balance is not the opposite of motion. It is potential energy.</p>
+            </div>
+            <div class="highlight-block" style="margin-top: 24px;">
+              <span class="label">Line</span>
+              <p>Already yours, already moving.</p>
+            </div>
+          </div>
+          <div>
+            <div class="section-label">03.3</div>
+            <h3 class="section-title">The Second Motion</h3>
+            <div class="section-body">
+              <p>Some money moves in seconds. Some money moves through time. The second motion is extended motion: money continuing in the background, keeping pace with the life being built around it.</p>
+            </div>
+            <div class="highlight-block" style="margin-top: 24px;">
+              <span class="label">Rule</span>
+              <p>Send is not a wealth brand. The second motion never develops its own identity.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pull-quote small">
+          <p>Two motions. One direction.</p>
+        </div>
+
+        <div class="img-placeholder cinematic">The Second Motion — Life continuing, app closed, money in the background</div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Product Feeling -->
+    <section class="chapter" id="product">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-number">Chapter 04</div>
+          <h2 class="chapter-title">Product Feeling</h2>
+          <p class="chapter-intro">The brand can be cinematic and expressive because the product feeling underneath is calm, direct, and certain. This is the ground beneath the emotion.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-label">04.1</div>
+          <h3 class="section-title">Certainty Without Ceremony</h3>
+          <div class="section-body">
+            <p>Send is non-custodial. Nothing sits between intention and movement. On the surface, this means Future Cash should feel like cash in the user's mind: clear, immediate, settled. Nobody in a Send film waits, asks, or anxiously checks whether life can continue. The moment simply resolves.</p>
+          </div>
+        </div>
+
+        <div class="big-idea">
+          <div class="idea-label">The Source of Motion</div>
+          <div class="idea-text">Reliability is not the story. It is what makes the story believable.</div>
+        </div>
+
+        <div class="highlight-block">
+          <span class="label">How It Expresses</span>
+          <p>Never as explanation, always as behavior. The words "non-custodial," "self-custody," and "keys" rarely appear in consumer creative. Independence is shown, never preached.</p>
+        </div>
+
+        <div class="img-placeholder cinematic">Certainty — Two phones, one motion, the moment resolves</div>
+
+        <div class="section">
+          <div class="section-label">04.2</div>
+          <h3 class="section-title">Positioning</h3>
+          <div class="section-body">
+            <p>Send is Future Cash for people who use money as infrastructure for momentum. Cross-border capability is one expression, not the category. Send is not a remittance brand with better typography. It is a money brand built for velocity, and borders are simply one of the things it moves through.</p>
+          </div>
+        </div>
+
+        <div class="highlight-block">
+          <span class="label">The Whole System Depends On This</span>
+          <p>When Send says fast, it means the velocity of people's lives, not the speed of transfers. Transfer speed is the floor, expected and unremarkable. Life velocity is the story.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-label">04.3</div>
+          <h3 class="section-title">The Signal Layer</h3>
+          <div class="section-body">
+            <p>Send is not only a way to move money. It is a way money becomes visible inside real life. The Signal Layer is the set of product and brand artifacts that show up in the user's world: in chats, at tables, on screens, in confirmations, in handles, and in payment moments.</p>
+            <p>The signal should feel self-possessed, not performative. The goal is not to make users look rich. It is to make them feel current.</p>
+          </div>
+        </div>
+
+        <div class="pull-quote small">
+          <p>The signal says: this person is already moving through the future of money.</p>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-label">Signal</div>
+            <div class="card-title">The Sendtag</div>
+            <p>Not just a username, but a presence. In bios, group chats, invoices, flyers, events — how someone carries their money identity into the world.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Signal</div>
+            <div class="card-title">The Arrival</div>
+            <p>The confirmation moment as a shared event. Two phones, one motion, the glow. Understood without explanation.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Signal</div>
+            <div class="card-title">The Context</div>
+            <p>Every send carries a line, a reason, a tone, a moment. Money becomes expressive without becoming loud.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Signal</div>
+            <div class="card-title">The Mark</div>
+            <p>Send Green as the recognizable trace. A card, tag, receipt, or glow identifiable without needing to explain itself.</p>
+          </div>
+        </div>
+
+        <div class="highlight-block">
+          <span class="label">Non-Negotiable</span>
+          <p>If the signal needs a public feed to be seen, it is not the Signal Layer. The signal belongs in real life first. It is witnessed, not broadcast.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Expression -->
+    <section class="chapter" id="expression">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-number">Chapter 05</div>
+          <h2 class="chapter-title">Expression</h2>
+          <p class="chapter-intro">What Send values, how it behaves, and what it looks like. This chapter is the creative brief in visual form.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-label">05.1</div>
+          <h3 class="section-title">Brand Values</h3>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-label">Value</div>
+            <div class="card-title">Motion</div>
+            <p>Money should move the way people actually live. Movement is the point.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Value</div>
+            <div class="card-title">Expression</div>
+            <p>Money is part of identity, culture, taste. Every send carries context.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Value</div>
+            <div class="card-title">Agency</div>
+            <p>Send does not rescue, empower, or uplift. It keeps pace.</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Value</div>
+            <div class="card-title">Ground</div>
+            <p>Motion only works when the ground feels steady. Clear, immediate, understood.</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-label">05.2</div>
+          <h3 class="section-title">Brand Personality</h3>
+          <div class="section-body">
+            <p>Five adjectives that guide every creative decision: <strong>cultural</strong>, <strong>expressive</strong>, <strong>useful</strong>, <strong>self-possessed</strong>, <strong>in motion</strong>. Warm, sharp, magnetic, never trying too hard.</p>
+          </div>
+        </div>
+
+        <div class="img-placeholder cinematic">Personality — Cultural texture: music, streetwear, nightlife, work</div>
+
+        <div class="section">
+          <div class="section-label">05.3</div>
+          <h3 class="section-title">Emotional Territory</h3>
+          <div class="section-body">
+            <p>Send operates in dignity. The audience is capable, stylish, socially connected, and culturally fluent. They are not waiting to be saved.</p>
+          </div>
+        </div>
+
+        <div class="territory">
+          <div class="territory-row">
+            <div class="territory-label">Send owns</div>
+            <span class="territory-tag owns">Agency</span>
+            <span class="territory-tag owns">Motion</span>
+            <span class="territory-tag owns">Taste</span>
+            <span class="territory-tag owns">Timing</span>
+            <span class="territory-tag owns">Trust</span>
+            <span class="territory-tag owns">Ambition</span>
+            <span class="territory-tag owns">Status</span>
+            <span class="territory-tag owns">Belonging</span>
+            <span class="territory-tag owns">Momentum</span>
+            <span class="territory-tag owns">Self-direction</span>
+          </div>
+          <div class="territory-row">
+            <div class="territory-label">Send rejects</div>
+            <span class="territory-tag avoids">Struggle</span>
+            <span class="territory-tag avoids">Survival</span>
+            <span class="territory-tag avoids">Rescue</span>
+            <span class="territory-tag avoids">Hardship</span>
+            <span class="territory-tag avoids">Sacrifice</span>
+            <span class="territory-tag avoids">Obligation</span>
+            <span class="territory-tag avoids">Sentimentality</span>
+          </div>
+        </div>
+
+        <div class="highlight-block">
+          <span class="label">On Family & Close Ties</span>
+          <p>Sending to family is shown as connection between equals: belonging, presence, being part of each other's momentum. Never framed as duty, sacrifice, or rescue.</p>
+        </div>
+
+        <div class="section">
+          <div class="section-label">05.4</div>
+          <h3 class="section-title">Visual World</h3>
+          <div class="section-body">
+            <p>The anti-neobank. Cinematic light in real places. High-contrast lighting, deep shadows, warm cinematic base with ink-black contrast. Send Green as glow, signal, and accent: the confirmation light in a hand at night. Real, culturally specific locations. Music-video and streetwear editorial energy.</p>
+          </div>
+        </div>
+
+        <div class="img-row">
+          <div class="img-placeholder portrait">Visual — High-contrast night, green glow</div>
+          <div class="img-placeholder portrait">Visual — Warm analog, real place, real light</div>
+        </div>
+
+        <div class="highlight-block">
+          <span class="label">Never</span>
+          <p>Flat studio lighting, smiling model with card, corporate Memphis illustration, dashboard worship, financial wellness imagery.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Language -->
+    <section class="chapter" id="language">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-number">Chapter 06</div>
+          <h2 class="chapter-title">Language</h2>
+          <p class="chapter-intro">Lines people repeat without being paid to. Three tiers: platform, strategy, and product feeling — plus what Send never says.</p>
+        </div>
+
+        <div class="img-placeholder cinematic">Language — A Send line in the wild: neon, street-level, poster energy</div>
+
+        <div class="lang-category">
+          <div class="cat-label">Platform Lines — Cinema-grade, manifesto & VO</div>
+          <div class="lang-line dash">Future Cash.</div>
+          <div class="lang-line dash">Money is not defined by the balance. It is defined by what happens when it moves.</div>
+          <div class="lang-line dash">The future of money will not look like a bank, because the people shaping it do not live like banks imagine they do.</div>
+          <div class="lang-line dash">A balance in Send is not still. It is ready.</div>
+          <div class="lang-line dash">Already yours, already moving.</div>
+          <div class="lang-line dash">Money for a world where culture crosses borders faster than institutions.</div>
+          <div class="lang-line dash">Some money moves in seconds. Some money moves through time.</div>
+          <div class="lang-line dash">The next move, funded earlier.</div>
+          <div class="lang-line dash">Two motions. One direction.</div>
+        </div>
+
+        <div class="lang-category">
+          <div class="cat-label">Strategy Lines — Internal-grade, briefs & decks</div>
+          <div class="lang-line dash">Built for people whose lives move faster than traditional finance.</div>
+          <div class="lang-line dash">They use money as infrastructure for momentum.</div>
+          <div class="lang-line dash">Every send is a moment of movement between people, plans, places, and futures.</div>
+          <div class="lang-line dash">Fast means the velocity of people's lives, not the speed of transfers.</div>
+          <div class="lang-line dash">Footing, not level.</div>
+          <div class="lang-line dash">Money that doesn't ask.</div>
+        </div>
+
+        <div class="lang-category">
+          <div class="cat-label">Product Feeling Lines — UX & trust language</div>
+          <div class="lang-line dash">Clear movement.</div>
+          <div class="lang-line dash">Certainty without ceremony.</div>
+          <div class="lang-line dash">The move should feel final.</div>
+          <div class="lang-line dash">No ambiguity in the moment.</div>
+          <div class="lang-line dash">Money that feels understood the second it moves.</div>
+        </div>
+
+        <div class="lang-category">
+          <div class="cat-label">Art Direction Motif</div>
+          <div class="lang-line" style="font-style: italic; color: var(--gray-600);">The green confirmation glow in a hand at night: Send's recurring visual signature, the moment of arrival rendered as light. Shown, never narrated.</div>
+        </div>
+
+        <div class="lang-category">
+          <div class="cat-label">Language to Avoid</div>
+          <div class="lang-avoid">
+            <span class="avoid-tag">Struggle</span>
+            <span class="avoid-tag">Survival</span>
+            <span class="avoid-tag">Rescue</span>
+            <span class="avoid-tag">Grind</span>
+            <span class="avoid-tag">Hustle culture</span>
+            <span class="avoid-tag">Dreamers</span>
+            <span class="avoid-tag">Entrepreneur</span>
+            <span class="avoid-tag">Creator</span>
+            <span class="avoid-tag">DJ</span>
+            <span class="avoid-tag">Remittance</span>
+            <span class="avoid-tag">Family-sacrifice</span>
+            <span class="avoid-tag">Be your own bank</span>
+            <span class="avoid-tag">Sovereignty</span>
+            <span class="avoid-tag">Keys</span>
+            <span class="avoid-tag">APY</span>
+            <span class="avoid-tag">Yield</span>
+            <span class="avoid-tag">DeFi</span>
+            <span class="avoid-tag">Passive income</span>
+            <span class="avoid-tag">Get-rich</span>
+            <span class="avoid-tag">Luxury wealth</span>
+            <span class="avoid-tag">Banks are bad</span>
+            <span class="avoid-tag">Financial freedom</span>
+            <span class="avoid-tag">Movement Class (externally)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 7: The Filter -->
+    <section class="chapter" id="filter" style="border-bottom: none;">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-number">Chapter 07</div>
+          <h2 class="chapter-title">The One-Sentence Test</h2>
+          <p class="chapter-intro">The final filter. Every piece of Send creative must survive this.</p>
+        </div>
+
+        <div class="test-block">
+          <div class="test-label">The Filter</div>
+          <p class="test-question">
+            Does it show money as motion, through people already becoming, in a world that feels cinematic and real, and does the viewer leave feeling the pull to make their <em>next move</em>?
+          </p>
+          <div class="test-checklist">
+            <div class="test-check">Money as motion</div>
+            <div class="test-check">People already becoming</div>
+            <div class="test-check">Cinematic and real</div>
+            <div class="test-check">Pull toward next move</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="version">Send Neobank Brand Identity · <span>v9.0</span></div>
+      </div>
+    </footer>
+
+  </main>
+
+</div>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const activeLink = document.querySelector(`.nav a[href="#${entry.target.id}"]`);
+        if (activeLink) activeLink.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px' });
+
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
